@@ -1019,12 +1019,16 @@ height <- 15
   
   # Extract base and extended outputs
   output <- data[[paste0("phewas.", train_or_test, "_", lambda, "_seed.", seed)]][["output"]]
-  output$outcome_fix <- phen_cleaned
-  output$Category <- category
+  #output$outcome_fix <- phen_cleaned
+  #output$Category <- category
+  output$outcome_fix <- c(phen_cleaned, rep(NA, c(nrow(output) - length(phen_cleaned)))) # phen_cleaned
+  output$Category <- c(category, rep(NA, c(nrow(output) - length(phen_cleaned)))) # category
   
   output_ext <- data[[paste0("phewas.", train_or_test, "_", lambda, "_seed.", seed)]][["output_ext"]]
-  output_ext$outcome_fix <- phen_cleaned
-  output_ext$Category <- category
+  #output_ext$outcome_fix <- phen_cleaned
+  #output_ext$Category <- category
+  output_ext$outcome_fix <- c(phen_cleaned, rep(NA, c(nrow(output_ext) - length(phen_cleaned)))) # phen_cleaned
+  output_ext$Category <- c(category, rep(NA, c(nrow(output_ext) - length(phen_cleaned)))) # category
   
   # Process dataframe
   "process_output" <- function(df) {
@@ -1045,8 +1049,12 @@ height <- 15
     return(df_long)
   }
   
+  #plot_df <- process_output(output)
+  #plot_df_ext <- process_output(output_ext)
   plot_df <- process_output(output)
+  plot_df <- plot_df %>% filter(., !is.na(outcome_fix))
   plot_df_ext <- process_output(output_ext)
+  plot_df_ext <- plot_df_ext %>% filter(., !is.na(outcome_fix))
   
   # Define model colors
   model_colors <- c(

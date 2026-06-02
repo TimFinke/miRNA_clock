@@ -989,6 +989,32 @@ png(paste0("./results/step3/plots/phewas.test.123_lambda.1se_base_vs_ext_", date
 plot_phewas.123.test.lambda.1se$base_vs_ext
 dev.off()
 
+### Plots CLEPIC
+plot_phewas.CLEPIC <- plot_phewas.ind_seed(phewas.allseeds, 
+                                         train_or_test = "test",
+                                         seed = "123", 
+                                         phen = outcomes[1:7],
+                                         phen_cleaned = outcomes_names_fixed[1:7],
+                                         category = developmental_domain[1:7],
+                                         lambda = "lambda.min",
+                                         show_legend = TRUE,
+                                         panel_titles = c("miRClock-AA", 
+                                                          "Bohlin", 
+                                                          "Knight", 
+                                                          "Haftorn"))
+## saving figures
+png(paste0("./results/step3/plots/phewas.CLEPIC_main_", date, ".png"), width = width, height = 5, units = "in", res = res)
+plot_phewas.CLEPIC$main
+dev.off()
+png(paste0("./results/step3/plots/phewas.CLEPIC_extended_", date, ".png"), width = width, height = 5, units = "in", res = res)
+plot_phewas.CLEPIC$extended
+dev.off()
+png(paste0("./results/step3/plots/phewas.CLEPIC_base_vs_ext_", date, ".png"), width = width, height = 5, units = "in", res = res)
+plot_phewas.CLEPIC$base_vs_ext
+dev.off()
+# Append Gen3G plots
+system(paste0("convert -append ./results/step3/plots/phewas.CLEPIC_main_02_06_26.png ./results/step3/plots/phewas.CLEPIC_extended_02_06_26.png ./results/step3/plots/phewas.CLEPIC_", date, ".png"))
+
 # ==================================================================================================
 # Results over all 10 repeated CV models
 # ==================================================================================================
